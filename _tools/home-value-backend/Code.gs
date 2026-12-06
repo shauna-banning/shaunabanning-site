@@ -7,6 +7,7 @@ var HEADERS = ["Lead ID","Submitted","Name","Email","Address","Source","Phone","
 function doPost(e) {
   var p = (e && e.parameter) || {};
   if (p.website) return ok_(); // honeypot: bots fill hidden field
+  if (p.step === "dream") return dream_(p);
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     var sh = sheet_();
@@ -45,3 +46,27 @@ function findRow_(sh, id) {
 }
 // Run once from the editor to grant permissions (Sheets + email).
 function authorize() { sheet_(); MailApp.getRemainingDailyQuota(); }
+
+// "Your Number" page (shaunabanning.com/your-number/): dream price -> "Dream Price" tab, one row per visit (matched by ID).
+var DREAM_HEADERS = ["ID","Submitted","First Name","Email","Address","Dream Price","Source","Status"];
+function dream_(p) {
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.openById(SHEET_ID), sh = ss.getSheetByName("Dream Price");
+    if (!sh) { sh = ss.insertSheet("Dream Price", ss.getSheets().length); sh.appendRow(DREAM_HEADERS); sh.setFrozenRows(1); sh.getRange(1,1,1,DREAM_HEADERS.length).setFontWeight("bold"); }
+    var now = Utilities.formatDate(new Date(), "America/New_York", "yyyy-MM-dd h:mm a");
+    var price = Number(String(p.price||"").replace(/\D/g,"")) || "";
+    var status = p.partial ? "Number only" : "New";
+    var vals = [p.id||"", now, p.name||"", p.email||"", p.address||"", price, p.source||"", status];
+    var row = findRow_(sh, p.id);
+    if (row) sh.getRange(row, 1, 1, vals.length).setValues([vals]); else sh.appendRow(vals);
+    sh.getRange(2, 6, Math.max(sh.getLastRow()-1,1), 1).setNumberFormat("$#,##0");
+    var money = price ? "$" + price.toLocaleString("en-US") : "(no number)";
+    MailApp.sendEmail({ to: NOTIFY,
+      subject: (p.partial ? "🖤 Number only: " : "🖤 Dream price: ") + money + " | " + (p.address || p.email || p.name || "unknown"),
+      body: "Their number: " + money + "\nName: " + (p.name||"") + "\nEmail: " + (p.email||(p.partial?"(not yet; they may finish)":"")) +
+            "\nAddress: " + (p.address||"") + "\nSource: " + (p.source||"") +
+            "\n\nPull comps, then call or text within the hour. Tell them plainly what it would take.\nSheet: https://docs.google.com/spreadsheets/d/" + SHEET_ID });
+  } finally { lock.releaseLock(); }
+  return ok_();
+}

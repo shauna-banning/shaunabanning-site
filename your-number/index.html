@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SLBMHTPVP9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SLBMHTPVP9');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ziqe3qusgo");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Your Number</title>
+<meta property="og:title" content="What number would make you move?">
+<meta property="og:description" content="Just between us.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --caramel:#9b6c48; --soft:#8a8680; --line:#2a2826; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; background:#000; color:#fff; }
+  body { font-family:"DM Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100dvh; }
+  main { flex:1; display:grid; place-items:center; padding:48px 28px; }
+  .step { width:100%; max-width:560px; text-align:center; display:none; opacity:0; transform:translateY(10px); transition:opacity .9s ease, transform .9s ease; }
+  .step.on { display:block; }
+  .step.in { opacity:1; transform:none; }
+  .eyebrow { font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--caramel); margin-bottom:28px; }
+  h1 { font-family:"Cormorant Garamond",serif; font-weight:400; font-style:italic; font-size:clamp(34px,7vw,54px); line-height:1.1; margin-bottom:44px; }
+  .price { display:flex; align-items:baseline; justify-content:center; border-bottom:1px solid var(--line); padding-bottom:10px; transition:border-color .4s; }
+  .price:focus-within { border-color:var(--caramel); }
+  .price span { font-family:"Cormorant Garamond",serif; font-size:clamp(36px,8vw,56px); color:var(--caramel); margin-right:6px; }
+  .price input { font-family:"Cormorant Garamond",serif; font-size:clamp(40px,9vw,64px); width:100%; max-width:380px; }
+  input { background:transparent; border:0; outline:0; color:#fff; caret-color:var(--caramel); }
+  input::placeholder { color:#3a3835; }
+  .note { margin-top:22px; font-size:13px; color:var(--soft); letter-spacing:.02em; }
+  .go { margin-top:40px; background:none; border:1px solid #fff; color:#fff; font:500 12px "DM Sans",sans-serif; letter-spacing:.28em; text-transform:uppercase; padding:16px 34px; border-radius:999px; cursor:pointer; transition:background .3s,color .3s,opacity .3s; }
+  .go:hover { background:#fff; color:#000; }
+  .go:disabled { opacity:.25; pointer-events:none; }
+  .echo { font-family:"Cormorant Garamond",serif; font-size:clamp(44px,10vw,72px); color:var(--caramel); margin-bottom:18px; }
+  .lead { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:clamp(22px,4.5vw,28px); line-height:1.35; margin-bottom:40px; }
+  .field { display:block; text-align:left; border-bottom:1px solid var(--line); padding:18px 0 10px; transition:border-color .4s; }
+  .field:focus-within { border-color:var(--caramel); }
+  .field small { display:block; font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--soft); margin-bottom:6px; }
+  .field input { width:100%; font-size:18px; }
+  [hidden] { display:none !important; }
+  .hp { position:absolute; left:-9999px; }
+  .err { margin-top:16px; font-size:13px; color:var(--caramel); min-height:18px; }
+  .fine { margin-top:22px; font-size:11px; line-height:1.6; color:#5c5955; }
+  .body { font-size:16px; line-height:1.75; color:#cfcbc5; max-width:440px; margin:0 auto; }
+  .body p + p { margin-top:16px; }
+  .sig { margin-top:36px; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:26px; color:#fff; }
+  footer { padding:22px 24px calc(22px + env(safe-area-inset-bottom)); text-align:center; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#4a4744; line-height:1.9; }
+  footer a { color:inherit; text-decoration:none; }
+  @media (prefers-reduced-motion:reduce) { .step { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- 1. The number -->
+  <form class="step" id="s1" autocomplete="off" novalidate>
+    <p class="eyebrow" id="hello">Just between us</p>
+    <h1>What number would make you move?</h1>
+    <label class="price" aria-label="Your number">
+      <span>$</span><input id="price" inputmode="numeric" placeholder="0" maxlength="13" autofocus>
+    </label>
+    <p class="note">No listing. No pressure. Just your number.</p>
+    <button class="go" id="go1" type="submit" disabled>Enter</button>
+  </form>
+
+  <!-- 2. Where to send it -->
+  <form class="step" id="s2" novalidate>
+    <p class="echo" id="echo"></p>
+    <p class="lead">Noted. Where should I send<br>what it would take?</p>
+    <label class="field" id="f-name"><small>First name</small><input name="name" autocomplete="given-name"></label>
+    <label class="field"><small>Email</small><input name="email" type="email" autocomplete="email" required></label>
+    <label class="field" id="f-addr"><small>Home address</small><input name="address" autocomplete="street-address"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err" role="alert"></p>
+    <button class="go" type="submit">Send privately</button>
+    <p class="fine">Only I see this. Shauna Banning, Coldwell Banker Realty, may email you about your home. Never sold, never shared.</p>
+  </form>
+
+  <!-- 3. Done -->
+  <section class="step" id="s3" aria-live="polite">
+    <p class="eyebrow">Received</p>
+    <h1 style="margin-bottom:32px">Your number is safe with me.</h1>
+    <div class="body">
+      <p>I'll look at your home next to today's buyers, recent sales and timing, then tell you plainly what it would take to get there.</p>
+      <p>Sometimes it's closer than people think. Sometimes it isn't, and I'll tell you that too.</p>
+    </div>
+    <p class="sig">Shauna</p>
+  </section>
+
+</main>
+<footer>Shauna Banning, Realtor® · Coldwell Banker Realty · <a href="tel:+18137989610" style="white-space:nowrap">(813) 798-9610</a><br>Equal Housing Opportunity · Not a solicitation if your home is listed with another broker</footer>
+
+<script>
+(function () {
+  // Same Apps Script web app as /home-value/; step "dream" writes to the "Dream Price" tab.
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyunFT8S23yZvRsy1BzDBOjYHq0gNh2grHWRURtz7ErTVhku-tPqhzcIcXnDpNu6RNV/exec";
+  var q = new URLSearchParams(location.search);
+  // Personal links: ?n=First&a=Address&s=source  (n and a hide those fields)
+  var first = (q.get("n") || "").trim(), addr = (q.get("a") || "").trim(), src = q.get("s") || q.get("source") || "direct";
+  var id = (Date.now().toString(36) + Math.random().toString(36).slice(2, 7)).toUpperCase();
+  var price = 0;
+
+  function send(d) {
+    d.step = "dream"; d.id = id; d.source = src;
+    return fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(d), keepalive: true }).catch(function () {});
+  }
+  function show(n) {
+    document.querySelectorAll(".step").forEach(function (s) { s.classList.remove("on", "in"); });
+    var el = document.getElementById(n); el.classList.add("on");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("in"); }); });
+    var f = el.querySelector("input:not(.hp)"); if (f) setTimeout(function () { var v = [].find.call(el.querySelectorAll("input:not(.hp)"), function (i) { return i.offsetParent; }); v && v.focus(); }, 500);
+  }
+  function fmt(n) { return n.toLocaleString("en-US"); }
+
+  if (first) {
+    document.getElementById("hello").textContent = first + ", just between us";
+    document.getElementById("f-name").hidden = true;
+    document.querySelector('[name="name"]').value = first;
+  }
+  if (addr) { document.getElementById("f-addr").hidden = true; document.querySelector('[name="address"]').value = addr; }
+
+  var p = document.getElementById("price"), go1 = document.getElementById("go1");
+  p.addEventListener("input", function () {
+    price = parseInt(p.value.replace(/\D/g, "").slice(0, 10) || "0", 10);
+    p.value = price ? fmt(price) : "";
+    go1.disabled = price < 10000;
+  });
+
+  document.getElementById("s1").addEventListener("submit", function (e) {
+    e.preventDefault(); if (price < 10000) return;
+    document.getElementById("echo").textContent = "$" + fmt(price);
+    // personal link: save the number now, even if they stop here
+    if (first || addr) send({ price: price, name: first, address: addr, partial: "1" });
+    show("s2");
+  });
+
+  document.getElementById("s2").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = Object.fromEntries(new FormData(e.target).entries()), err = document.getElementById("err");
+    if (!/^\S+@\S+\.\S+$/.test(d.email || "")) { err.textContent = "Just need a valid email."; return; }
+    if (!addr && (d.address || "").trim().length < 6) { err.textContent = "And the address, so I know which home."; return; }
+    err.textContent = ""; d.price = price;
+    var b = e.target.querySelector(".go"); b.disabled = true; b.textContent = "Sending…";
+    gtag("event", "generate_lead", { form_name: "your-number", page_path: location.pathname });
+    send(d).then(function () { show("s3"); });
+  });
+
+  show("s1");
+})();
+</script>
+</body>
+</html>

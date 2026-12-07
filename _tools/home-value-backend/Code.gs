@@ -60,6 +60,7 @@ function dream_(p) {
     var vals = [p.id||"", now, p.name||"", p.email||"", p.address||"", price, p.source||"", status];
     var row = findRow_(sh, p.id);
     if (row) sh.getRange(row, 1, 1, vals.length).setValues([vals]); else sh.appendRow(vals);
+    if (!row) { try { dreamPing_(p, price); } catch (err) { console.error("ping failed: " + err); } } // one phone ping per visitor
     sh.getRange(2, 6, Math.max(sh.getLastRow()-1,1), 1).setNumberFormat("$#,##0");
     var money = price ? "$" + price.toLocaleString("en-US") : "(no number)";
     MailApp.sendEmail({ to: NOTIFY,
@@ -69,4 +70,24 @@ function dream_(p) {
             "\n\nPull comps, then call or text within the hour. Tell them plainly what it would take.\nSheet: https://docs.google.com/spreadsheets/d/" + SHEET_ID });
   } finally { lock.releaseLock(); }
   return ok_();
+}
+
+// Speed to signal: a 10-minute event starting in 1 minute with a pop-up at start, on Shauna's own calendar (no guests).
+function dreamPing_(p, price) {
+  var k = price ? "$" + (price >= 1000000 ? (Math.round(price / 10000) / 100) + "M" : Math.round(price / 1000) + "K") : "number";
+  var who = p.name || p.email || "new lead";
+  var start = new Date(Date.now() + 60 * 1000), end = new Date(start.getTime() + 10 * 60 * 1000);
+  var first = (p.name || "").split(" ")[0];
+  var ev = CalendarApp.getDefaultCalendar().createEvent("📞 Call " + who + " · " + k + (p.address ? " · " + p.address : ""), start, end, {
+    description: "YOUR NUMBER lead" + (p.partial ? " (number only so far; they may still add email)" : "") +
+      "\n\nNumber: " + (price ? "$" + price.toLocaleString("en-US") : "?") + "\nName: " + (p.name || "") + "\nEmail: " + (p.email || "") +
+      "\nAddress: " + (p.address || "") + "\nSource: " + (p.source || "") +
+      "\n\nOpener text:\nHi" + (first ? " " + first : "") + ", it's Shauna. Thank you for trusting me with your number. I'm pulling what's sold near you now so I can tell you plainly what it would take. Is a quick call today or tomorrow easier?" +
+      "\n\nSheet: https://docs.google.com/spreadsheets/d/" + SHEET_ID });
+  ev.removeAllReminders(); ev.addPopupReminder(0);
+}
+// Run ONCE from the editor after the calendar ping was added: grants Calendar permission + makes a test event.
+function authorizeCalendar() {
+  var ev = CalendarApp.getDefaultCalendar().createEvent("✅ Your Number phone ping works (delete me)", new Date(Date.now() + 2 * 60 * 1000), new Date(Date.now() + 12 * 60 * 1000));
+  ev.removeAllReminders(); ev.addPopupReminder(0);
 }

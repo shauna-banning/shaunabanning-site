@@ -327,7 +327,7 @@ def page(slug, c):
 {schools}
       </tbody>
     </table></div>
-    <p class="fine">{E(c.get('schools_note') or ('Schools most often listed for ' + c['name'] + ' addresses'))}, with Florida Department of Education grades released July 2026. Boundaries change, so confirm with the <a href="https://www.hillsboroughschools.org/" rel="noopener">district</a> before you go under contract. Not set on your zoned school? Hillsborough also offers school choice, magnet and charter options, and I can help you sort through them.</p>
+    <p class="fine">{E(c.get('schools_note') or ('Schools most often listed for ' + c['name'] + ' addresses'))}{'.' if not c['schools'] else ', with Florida Department of Education grades released July 2026.'} Boundaries change, so confirm with the <a href="https://www.hillsboroughschools.org/" rel="noopener">district</a> before you go under contract. Not set on your zoned school? Hillsborough also offers school choice, magnet and charter options, and I can help you sort through them.</p>
   </div>
 </section>
 
@@ -398,11 +398,11 @@ def page(slug, c):
     </div>
     <div>
       <h4>Neighborhoods</h4>
-      <ul><li><a href="../south-fork/">South Fork</a></li><li><a href="../triple-creek/">Triple Creek</a></li><li><a href="../river-hills/">River Hills</a></li><li><a href="../waterset/">Waterset</a></li><li><a href="../mirabay/">MiraBay</a></li></ul>
+      <ul><li><a href="../south-fork/">South Fork</a></li><li><a href="../triple-creek/">Triple Creek</a></li><li><a href="../river-hills/">River Hills</a></li><li><a href="../waterset/">Waterset</a></li><li><a href="../mirabay/">MiraBay</a></li><li><a href="../dana-shores/">Dana Shores</a></li></ul>
     </div>
     <div>
       <h4>Quick Links</h4>
-      <ul><li><a href="../home-value/?source={slug}">Home Value</a></li><li><a href="../where-to-live-near-macdill/">Where to Live Near MacDill</a></li><li><a href="../macdill-bah-calculator/">MacDill BAH Calculator</a></li><li><a href="../">Home</a></li></ul>
+      <ul><li><a href="../home-value/?source={slug}">Home Value</a></li><li><a href="../waterfront/">Tampa Bay Waterfront</a></li><li><a href="../where-to-live-near-macdill/">Where to Live Near MacDill</a></li><li><a href="../macdill-bah-calculator/">MacDill BAH Calculator</a></li><li><a href="../">Home</a></li></ul>
     </div>
   </div>
   <div class="legal">© 2026 Shauna Banning. Coldwell Banker Realty. Equal Housing Opportunity. Information is deemed reliable but not guaranteed. Costs, fees, school zones and boundaries change, so verify them for your specific address. Nothing here is legal, tax or insurance advice. <a href="../privacy/">Privacy Policy</a></div>
